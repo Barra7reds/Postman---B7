@@ -1,0 +1,496 @@
+{
+  "info": {
+    "_postman_id": "abe22e82-2d04-4bfb-9e1b-794cda607111",
+    "name": "Hub de leitura",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53338460",
+    "_collection_link": "https://go.postman.co/collection/53338460-abe22e82-2d04-4bfb-9e1b-794cda607111?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET",
+      "item": [
+        {
+          "name": "Listar todos os livros disponíveis",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar se trouxe o livro corretamente\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Ficção\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a propriedade Books\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.have.property('books');\r",
+                  "})\r",
+                  "pm.test(\"Deve validar a propriedade title\", function () {\r",
+                  "    pm.expect(pm.response.json().books[0]).to.have.property('title');\r",
+                  "})  \r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BaseUrl}}books",
+              "host": [
+                "{{BaseUrl}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Autores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200) \r",
+                  "});\r",
+                  "pm.test(\"Deve validar o nome do autor\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Anne Frank\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a propriedade authors\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.have.property('authors');\r",
+                  "})\r",
+                  "pm.test(\"Deve validar a propriedade nome\", function () {\r",
+                  "    pm.expect(pm.response.json().authors[0]).to.have.property('name');\r",
+                  "})\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}books/authors",
+              "host": [
+                "{{BaseUrl}}books"
+              ],
+              "path": [
+                "authors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar livros por id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar se trouxe o livro corretamente\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Físico\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a propriedade book\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.have.property('book');\r",
+                  "})\r",
+                  "pm.test(\"Deve validar a propriedade title\", function () {\r",
+                  "    pm.expect(pm.response.json().book).to.have.property('title');\r",
+                  "})\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BaseUrl}}books/5",
+              "host": [
+                "{{BaseUrl}}books"
+              ],
+              "path": [
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar livros por id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a mensagem de erro\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro não encontrado.\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a propriedade message\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.have.property('message');\r",
+                  "})\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "// TESTE COM ID FIXO PARA CENÁRIO NEGATIVO!!",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}books/5",
+              "host": [
+                "{{BaseUrl}}books"
+              ],
+              "path": [
+                "5"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "POST, PUT e DELETE",
+      "item": [
+        {
+          "name": "Atualizar livros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a mensagem de atualização\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro atualizado com sucesso.\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar o ID do livro atualizado\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.have.property('bookId')\r",
+                  "})\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Livro atualizado {{$randomInt}}\",\n  \"author\": \"{{$randomFullName}}\",\n  \"description\": \"Descrição atualizada do livro\",\n  \"category\": \"Categoria atualizada\",\n  \"editor\": \"Editora Atualizada\",\n  \"language\": \"Português\",\n  \"publication_year\": 2000,\n  \"pages\": 300,\n  \"format\": \"Físico\",\n  \"total_copies\": 10,\n  \"available_copies\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}books/74",
+              "host": [
+                "{{BaseUrl}}books"
+              ],
+              "path": [
+                "74"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar livros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar mensagem de sucesso\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro criado com sucesso.\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a propriedade book\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.have.property(\"book\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar o id do livro\", function () {\r",
+                  "    pm.expect(pm.response.json().book).to.have.property(\"id\");\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{$randomJobDescriptor}}\",\n  \"author\": \"{{$randomFullName}}\",\n  \"description\": \"Um livro fictíco para teste no Hub de leitura\",\n  \"category\": \"Literatura Qualquer\",\n  \"isbn\": \"978-85-260-1320-6\",\n  \"editor\": \"Editora Qualquer\",\n  \"language\": \"Português\",\n  \"publication_year\": 1890,\n  \"pages\": 312,\n  \"format\": \"Físico\",\n  \"total_copies\": 4,\n  \"available_copies\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}books",
+              "host": [
+                "{{BaseUrl}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login como administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const tokenGerado = pm.response.json().token\r",
+                  "pm.environment.set(\"token\", tokenGerado);\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@biblioteca.com\",\n  \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}login",
+              "host": [
+                "{{BaseUrl}}login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar livros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a mensagem de deleção\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro deletado com sucesso.\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar o id do livro deletado\", function () {\r",
+                  "    pm.expect(pm.response.json().deletedBook).to.have.property('id');\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}books/",
+              "host": [
+                "{{BaseUrl}}books"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar livro inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a mensagem de erro\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro não encontrado.\");\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a propriedade message\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.have.property('message');\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}books/5",
+              "host": [
+                "{{BaseUrl}}books"
+              ],
+              "path": [
+                "5"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
